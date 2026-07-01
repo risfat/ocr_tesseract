@@ -13,7 +13,10 @@ class TesseractOcrService implements OcrService {
     final prepared = await downscaleIfNeeded(image);
     await warmUpTessData();
     final sw = Stopwatch()..start();
-    final hocr = await FlutterTesseractOcr.extractHocr(prepared.path, language: lang);
+    final hocr = await FlutterTesseractOcr.extractHocr(
+      prepared.path,
+      language: lang,
+    );
     sw.stop();
     final parsed = parseHocr(hocr);
     return OcrResult(
@@ -21,6 +24,7 @@ class TesseractOcrService implements OcrService {
       averageConfidence: parsed.averageConfidence,
       words: parsed.words,
       processingTime: sw.elapsed,
+      rawOutput: hocr,
     );
   }
 }

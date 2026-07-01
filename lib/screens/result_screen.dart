@@ -1,16 +1,19 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../models/language_guess.dart';
 import '../models/ocr_result.dart';
 
 class ResultScreen extends StatelessWidget {
   final OcrResult result;
   final String deviceLabel;
+  final LanguageGuess? detectedLanguage;
   final File? image;
 
   const ResultScreen({
     super.key,
     required this.result,
     required this.deviceLabel,
+    this.detectedLanguage,
     this.image,
   });
 
@@ -19,6 +22,10 @@ class ResultScreen extends StatelessWidget {
     final conf = result.averageConfidence == null
         ? 'N/A (engine provides no confidence)'
         : '${result.averageConfidence!.toStringAsFixed(1)} %';
+    final detected = detectedLanguage == null
+        ? 'undetermined'
+        : '${detectedLanguage!.name} (${detectedLanguage!.code}) · '
+              '${detectedLanguage!.confidence.toStringAsFixed(2)}';
     return Scaffold(
       appBar: AppBar(title: const Text('OCR Result')),
       body: SafeArea(
@@ -43,6 +50,8 @@ class ResultScreen extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            Text('Detected language: $detected'),
             const Divider(height: 32),
             Text(
               'Device: $deviceLabel',
@@ -56,6 +65,26 @@ class ResultScreen extends StatelessWidget {
                   ? TextDirection.rtl
                   : TextDirection.ltr,
               style: const TextStyle(fontSize: 18, height: 1.4),
+            ),
+            const SizedBox(height: 16),
+            ExpansionTile(
+              title: const Text('Raw engine output'),
+              childrenPadding: const EdgeInsets.all(12),
+              children: [
+                Container(
+                  width: double.infinity,
+                  constraints: const BoxConstraints(maxHeight: 300),
+                  child: SingleChildScrollView(
+                    child: SelectableText(
+                      result.rawOutput.isEmpty ? '(empty)' : result.rawOutput,
+                      style: const TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

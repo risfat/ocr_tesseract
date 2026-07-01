@@ -13,13 +13,18 @@ class _FakeOcrService implements OcrService {
       averageConfidence: 77.0,
       words: [WordConfidence('fake', 77.0)],
       processingTime: Duration(milliseconds: 5),
+      rawOutput: '<div>fake hocr</div>',
     );
   }
 }
 
 void main() {
-  testWidgets('home renders language chips and both capture buttons', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: HomeScreen(service: _FakeOcrService())));
+  testWidgets('home renders language chips and both capture buttons', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(service: _FakeOcrService())),
+    );
     // A representative language chip and both actions are present.
     expect(find.text('Bengali'), findsOneWidget);
     expect(find.text('Camera'), findsOneWidget);
