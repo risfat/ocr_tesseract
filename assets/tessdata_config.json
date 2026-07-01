@@ -1,0 +1,10 @@
+{
+  "files": [
+    "eng.traineddata",
+    "ben.traineddata",
+    "hin.traineddata",
+    "ara.traineddata",
+    "fra.traineddata",
+    "swa.traineddata"
+  ]
+}
