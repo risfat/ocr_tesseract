@@ -7,26 +7,21 @@ import 'package:ocr_tesseract/screens/home_screen.dart';
 
 class _FakeOcrService implements OcrService {
   @override
-  Future<OcrResult> recognize(File image, {required List<String> langs}) async {
-    return const OcrResult(
-      text: 'fake text',
-      averageConfidence: 77.0,
-      words: [WordConfidence('fake', 77.0)],
-      processingTime: Duration(milliseconds: 5),
-      rawOutput: '<div>fake hocr</div>',
-    );
-  }
+  Future<OcrResult> recognize(File image) async => const OcrResult(
+    text: 'fake',
+    processingTime: Duration(milliseconds: 1),
+    rawOutput: 'fake',
+  );
 }
 
 void main() {
-  testWidgets('home renders language chips and both capture buttons', (
+  testWidgets('home renders auto-mode notice and both capture buttons', (
     tester,
   ) async {
     await tester.pumpWidget(
       MaterialApp(home: HomeScreen(service: _FakeOcrService())),
     );
-    // A representative language chip and both actions are present.
-    expect(find.text('Bengali'), findsOneWidget);
+    expect(find.textContaining('Automatic mode'), findsOneWidget);
     expect(find.text('Camera'), findsOneWidget);
     expect(find.text('Gallery'), findsOneWidget);
   });

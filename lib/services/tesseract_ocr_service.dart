@@ -7,15 +7,16 @@ import 'ocr_service.dart';
 import 'tessdata_loader.dart';
 
 class TesseractOcrService implements OcrService {
+  static const String _allLangs = 'eng+ben+hin+ara+fra+swa';
+
   @override
-  Future<OcrResult> recognize(File image, {required List<String> langs}) async {
-    final lang = langs.isEmpty ? 'eng' : langs.join('+');
+  Future<OcrResult> recognize(File image) async {
     final prepared = await downscaleIfNeeded(image);
     await warmUpTessData();
     final sw = Stopwatch()..start();
     final hocr = await FlutterTesseractOcr.extractHocr(
       prepared.path,
-      language: lang,
+      language: _allLangs,
     );
     sw.stop();
     final parsed = parseHocr(hocr);
